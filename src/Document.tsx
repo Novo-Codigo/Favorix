@@ -8,7 +8,7 @@ import { HydrationScript } from '@solidjs/web';
 // back to the plugin's built-in shell.
 export default function Document(props: ParentProps) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="dark">
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -16,7 +16,11 @@ export default function Document(props: ParentProps) {
         <title>Solid App</title>
         <HydrationScript />
       </head>
-      <body>{props.children}</body>
+      <body>
+        <main class="bg-primary bg-[radial-gradient(var(--secondary)_1px,transparent_1px)] bg-size-[16px_16px]">
+          {props.children}
+        </main>
+      </body>
     </html>
   );
 }
